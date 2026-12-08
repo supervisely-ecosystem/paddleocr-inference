@@ -11,7 +11,7 @@
         "framework:PaddleOCR"
     ],
     "task_location": "application_sessions",
-    "docker_image": "supervisely/paddleocr-inference:1.0.1",
+    "docker_image": "supervisely/paddleocr-inference:1.0.2",
     "community_agent": false,
     "need_gpu": true,
     "gpu": "required",
@@ -27,5 +27,6 @@
     "files": {
         "models": "models.json",
         "inference_settings": "serve/inference_settings.yaml"
-    }
+    },
+    "headless": false
 }
