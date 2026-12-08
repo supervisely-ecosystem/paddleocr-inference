@@ -1,0 +1,31 @@
+{
+    "type": "app",
+    "version": "2.0.0",
+    "name": "PaddleOCR Inference",
+    "description": "Deploy PaddleOCR (PP-OCRv6) text detection and recognition as a REST API service",
+    "categories": [
+        "neural network",
+        "images",
+        "object detection",
+        "serve",
+        "framework:PaddleOCR"
+    ],
+    "task_location": "application_sessions",
+    "docker_image": "supervisely/paddleocr-inference:1.0.1",
+    "community_agent": false,
+    "need_gpu": true,
+    "gpu": "required",
+    "session_tags": [
+        "deployed_nn"
+    ],
+    "license": {
+        "type": "Apache-2.0"
+    },
+    "instance_version": "6.18.3",
+    "entrypoint": "python3 -m uvicorn main:model.app --host 0.0.0.0 --port 8000 --ws websockets --app-dir src",
+    "port": 8000,
+    "files": {
+        "models": "models.json",
+        "inference_settings": "serve/inference_settings.yaml"
+    }
+}

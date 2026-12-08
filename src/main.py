@@ -1,0 +1,13 @@
+import os
+
+from dotenv import load_dotenv
+
+import supervisely as sly
+from paddleocr_model import PaddleOCRModel
+
+if sly.is_development():
+    load_dotenv("local.env")
+    load_dotenv(os.path.expanduser("~/supervisely.env"))
+
+model = PaddleOCRModel(use_gui=True, use_serving_gui_template=True)
+model.serve()
