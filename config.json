@@ -29,7 +29,7 @@
         "inference_settings": "serve/inference_settings.yaml"
     },
     "headless": false,
-    "icon": "https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/master/media/icon.png",
+    "icon": "https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.1/media/icon.png",
     "icon_cover": true,
-    "poster": "https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/master/media/poster.png"
+    "poster": "https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.1/media/poster.png"
 }
