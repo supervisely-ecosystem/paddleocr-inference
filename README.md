@@ -105,7 +105,9 @@ Open the output project, choose an image and enter the labeling tool. Each predi
 
 ### 8. Stop the serving session
 
-When all consuming apps have finished, stop PaddleOCR Inference in **Tasks & Apps**. To switch models within a running serving app, use **Stop and choose another model**, select the new row/device, and serve again before reconnecting a prediction app.
+When all consuming apps have finished, click the square **Stop** control beside the status in the PaddleOCR session header, or stop the session from **Tasks & Apps → Apps**. To switch models within a running serving app, use **Stop and choose another model**, select the new row/device, and serve again before reconnecting a prediction app.
+
+![Serving session header with the square Stop control](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-stop.png)
 
 ## Settings
 
