@@ -1,3 +1,4 @@
+import subprocess
 from typing import Any, Dict, List
 
 import cv2
@@ -45,6 +46,36 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
     MODELS = "models.json"
     APP_OPTIONS = "serve/app_options.yaml"
     INFERENCE_SETTINGS = "serve/inference_settings.yaml"
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        if self.gui is not None:
+            # The SDK selector discovers GPUs through PyTorch, which this Paddle image
+            # does not need. Keep its UI and refresh callback, but use NVIDIA's utility.
+            selector = self.gui._device_select
+            selector._get_gpu_infos = self._get_gpu_infos
+            selector.refresh()
+
+    @staticmethod
+    def _get_gpu_infos(sort_by_free_ram: bool):
+        output = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=index,name,memory.free,memory.total", "--format=csv,noheader,nounits"],
+            text=True,
+            timeout=10,
+        )
+        devices = {}
+        for line in output.strip().splitlines():
+            index, name, free, total = [part.strip() for part in line.split(",")]
+            free, total = int(free), int(total)
+            device = f"cuda:{index}"
+            devices[f"{name} ({device})"] = {
+                "device_idx": device,
+                "right_text": f"{(total - free) / 1024:.1f} GB / {total / 1024:.1f} GB",
+                "free": free,
+            }
+        if sort_by_free_ram:
+            devices = dict(sorted(devices.items(), key=lambda item: item[1]["free"], reverse=True))
+        return devices
 
     def load_model(self, model_files: dict, model_info: dict, model_source: str, device: str, runtime: str):
         paddle_device = "cpu" if device == "cpu" else device.replace("cuda", "gpu")
