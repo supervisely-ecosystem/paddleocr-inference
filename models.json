@@ -45,6 +45,21 @@
         }
     },
     {
+        "model_name": "PP-OCRv5 server",
+        "Detection": "PP-OCRv5_server_det",
+        "Recognition": "PP-OCRv5_server_rec",
+        "Scripts": "Chinese, English, Japanese",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv5_server_det",
+            "rec_model_name": "PP-OCRv5_server_rec",
+            "model_files": {
+                "checkpoint": "/models/PP-OCRv5_server_rec",
+                "det": "/models/PP-OCRv5_server_det"
+            }
+        }
+    },
+    {
         "model_name": "PP-OCRv6 medium + Latin",
         "Detection": "PP-OCRv6_medium_det",
         "Recognition": "latin_PP-OCRv5_mobile_rec",
