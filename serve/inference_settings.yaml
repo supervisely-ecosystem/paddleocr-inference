@@ -1,0 +1,8 @@
+min_score: 0.0 # (float) drop words whose recognition score is below this
+det_limit_side_len: null # (int) resize so the side chosen by det_limit_type is this long; null = model default. Use 2000-4000 for long receipts
+det_limit_type: null # ("min" | "max") which image side det_limit_side_len applies to; null = model default
+det_thresh: null # (float) pixel threshold of the text detector; null = model default (0.3)
+det_box_thresh: null # (float) box score threshold of the text detector; null = model default (0.6)
+det_unclip_ratio: null # (float) how much detected boxes are expanded; null = model default (1.5)
+tight_crop_mode: true # (bool) pad images that are a tightly cropped text line (VINs, serials, plates) and read them whole if no box is found
+tight_crop_max_height: 200 # (int) images this tall (px) or less count as tight crops

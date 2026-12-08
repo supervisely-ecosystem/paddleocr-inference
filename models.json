@@ -1,0 +1,167 @@
+[
+    {
+        "model_name": "PP-OCRv6 medium",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "PP-OCRv6_medium_rec",
+        "Scripts": "Chinese, English, Japanese",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "PP-OCRv6_medium_rec",
+            "model_files": {
+                "checkpoint": "/models/PP-OCRv6_medium_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 small",
+        "Detection": "PP-OCRv6_small_det",
+        "Recognition": "PP-OCRv6_small_rec",
+        "Scripts": "Chinese, English, Japanese",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_small_det",
+            "rec_model_name": "PP-OCRv6_small_rec",
+            "model_files": {
+                "checkpoint": "/models/PP-OCRv6_small_rec",
+                "det": "/models/PP-OCRv6_small_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 tiny",
+        "Detection": "PP-OCRv6_tiny_det",
+        "Recognition": "PP-OCRv6_tiny_rec",
+        "Scripts": "Chinese, English, Japanese",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_tiny_det",
+            "rec_model_name": "PP-OCRv6_tiny_rec",
+            "model_files": {
+                "checkpoint": "/models/PP-OCRv6_tiny_rec",
+                "det": "/models/PP-OCRv6_tiny_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Latin",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "latin_PP-OCRv5_mobile_rec",
+        "Scripts": "Latin",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "latin_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/latin_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Cyrillic",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "cyrillic_PP-OCRv5_mobile_rec",
+        "Scripts": "Cyrillic",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "cyrillic_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/cyrillic_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + East Slavic",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "eslav_PP-OCRv5_mobile_rec",
+        "Scripts": "East Slavic",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "eslav_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/eslav_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Greek",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "el_PP-OCRv5_mobile_rec",
+        "Scripts": "Greek",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "el_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/el_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Korean",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "korean_PP-OCRv5_mobile_rec",
+        "Scripts": "Korean",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "korean_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/korean_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Arabic",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "arabic_PP-OCRv5_mobile_rec",
+        "Scripts": "Arabic",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "arabic_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/arabic_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Devanagari",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "devanagari_PP-OCRv5_mobile_rec",
+        "Scripts": "Devanagari",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "devanagari_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/devanagari_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    },
+    {
+        "model_name": "PP-OCRv6 medium + Thai",
+        "Detection": "PP-OCRv6_medium_det",
+        "Recognition": "th_PP-OCRv5_mobile_rec",
+        "Scripts": "Thai",
+        "meta": {
+            "task_type": "object detection",
+            "det_model_name": "PP-OCRv6_medium_det",
+            "rec_model_name": "th_PP-OCRv5_mobile_rec",
+            "model_files": {
+                "checkpoint": "/models/th_PP-OCRv5_mobile_rec",
+                "det": "/models/PP-OCRv6_medium_det"
+            }
+        }
+    }
+]
