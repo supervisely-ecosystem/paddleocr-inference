@@ -26,6 +26,14 @@ PIPELINE_SETTINGS = {
 }
 
 
+def _to_bgr(img: np.ndarray) -> np.ndarray:
+    if img.ndim == 2:
+        return cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+    if img.shape[2] == 4:
+        return cv2.cvtColor(img, cv2.COLOR_RGBA2BGR)
+    return cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
+
+
 class PredictionText(PredictionBBox):
     def __init__(self, bbox_tlbr: List[int], text: str, score: float):
         super().__init__(CLASS_NAME, bbox_tlbr, score)
@@ -55,7 +63,6 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
             model_name=model_info["meta"]["rec_model_name"],
             device=paddle_device,
         )
-        self.checkpoint_info.model_name = model_info["model_name"]
         self.classes = [CLASS_NAME]
         self._model_meta = sly.ProjectMeta(
             obj_classes=[sly.ObjClass(CLASS_NAME, Rectangle)],
@@ -84,7 +91,7 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
         results = []
         for img in images_np:
             try:
-                results.append(self._predict_image(cv2.cvtColor(img, cv2.COLOR_RGB2BGR), settings))
+                results.append(self._predict_image(_to_bgr(img), settings))
             except Exception as e:
                 # one unreadable image must not fail the whole request
                 sly.logger.warning(f"OCR failed on an image of shape {getattr(img, 'shape', None)}: {repr(e)}")
@@ -96,7 +103,7 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
         if h < 2 or w < 2:
             return []
         kwargs = {dst: settings[src] for src, dst in PIPELINE_SETTINGS.items() if settings.get(src) is not None}
-        tight = bool(settings.get("tight_crop_mode", True)) and h <= settings.get("tight_crop_max_height", 200)
+        tight = bool(settings.get("tight_crop_mode", True)) and h <= (settings.get("tight_crop_max_height") or 200)
         pad = max(32, h // 2) if tight else 0
         src = cv2.copyMakeBorder(img, pad, pad, pad, pad, cv2.BORDER_REPLICATE) if pad else img
         res = list(self.ocr.predict(src, **kwargs))[0].json["res"]
