@@ -22,9 +22,11 @@
 Detect and read text in photos, signs, packaging and documents with [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR). Serve a model once, then connect **Predict App** or **Apply NN to Images Project** to turn its predictions into editable Supervisely labels.
 
 - **Local inference:** runs fully offline; all models are included in the image. Image processing and model weights stay inside the app container on your agent. Every model is bundled in the Docker image; runtime model downloads and source checks are disabled. The app communicates with your Supervisely instance, with no external OCR service.
-- **GPU serving:** NVIDIA GPU agent required. The image includes PaddlePaddle 3.2.1 with CUDA 12.9, supporting RTX 30, 40 and 50 series, including RTX 5090 / Blackwell. Use a driver compatible with CUDA 12.9 and NVIDIA Container Toolkit. Tested on an RTX 5090 32 GB; the earlier PP-OCRv6 evaluation also ran on an RTX 3060 12 GB.
+- **GPU serving:** NVIDIA GPU agent required. The image includes PaddlePaddle 3.2.1 with CUDA 12.9, supporting RTX 30, 40 and 50 series, including RTX 5090 / Blackwell. Use a driver compatible with CUDA 12.9 and NVIDIA Container Toolkit. Tested on an RTX 5090 32 GB; the offline model matrix ran on an RTX 3060 12 GB.
 - **Output:** rectangles of class `text`, with string tag `ocr` and numeric tag `ocr_score` (0–1). Rectangles enclose the detected text quadrilaterals; rotated polygons are not exported. A rectangle can contain a whole line, not necessarily one word. Predict App may append `_nn` to names when merging with existing metadata.
 - **Minimum instance:** Supervisely 6.18.3. GPU memory grows with image resolution; allow several GB free and reduce the detection side limit if you run out of memory.
+
+The [bundled model inventory](media/OFFLINE-MODELS.md) lists every loadable model directory, required file size and checksum, including embedded dictionaries and disabled optional models.
 
 ## Models
 
@@ -55,51 +57,51 @@ The screenshots below show the real dev UI with three public TextOCR photos. The
 
 Open **Ecosystem**, find **PaddleOCR Inference**, and click **Run application** (or **Serve** from a project's Neural Networks menu). In the launch form choose your connected NVIDIA GPU agent, keep the current release, and click **Run**. Wait for the app page to open. Starting the container alone does not load a model.
 
-![Ecosystem launch form and GPU agent selection](media/guide-launch.png)
+![Ecosystem launch form and GPU agent selection](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-launch.png)
 
 ### 2. Choose a model and language
 
 In **Pretrained models**, click the radio button beside a row. Start with **PP-OCRv6 medium** for Chinese, English or Japanese photos. **Small** and **tiny** trade model capacity for lighter inference; **v5 server** provides the previous server pipeline for comparison. For another script, choose the row bearing its name. For example, **PP-OCRv6 medium + Latin** uses a Latin recogniser and **+ Greek** uses a Greek recogniser. Language is part of the selected model row; there is no separate language dropdown.
 
-![Pretrained model table with PP-OCRv5 server selected](media/guide-model.png)
+![Pretrained model table with PP-OCRv5 server selected](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-model.png)
 
-![Latin recogniser selected in the serving form](media/guide-language.png)
+![Latin recogniser selected in the serving form](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-language.png)
 
 ### 3. Serve on the GPU
 
 Under **Serve Model**, select the NVIDIA device (`cuda:0` for the first GPU) and click **Serve**. Wait for **Model has been successfully loaded**. The app is then available to other apps in the same team. Keep this session running while predicting; the confirmation and **Stop and choose another model** button distinguish a served model from an app that has merely started.
 
-![Model successfully served on an RTX 5090](media/guide-served.png)
+![Model successfully served on an RTX 5090](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-served.png)
 
 ### 4. Connect Predict App
 
 Open **Predict App** for images. Select the team, workspace and source project/dataset, then confirm **Input data**. In **Model**, use **Connect**, select your running PaddleOCR session, and connect. Confirm that the reported model is the row you served. If your input has existing labels, choose whether to process all images or only images without labels.
 
-![Predict App input project and deployed PaddleOCR session](media/guide-predict-input.png)
+![Predict App input project and deployed PaddleOCR session](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-predict-input.png)
 
 ### 5. Choose labels, settings and the destination
 
 In Predict App, select class **text**. Keep the OCR tags so that recognised strings and confidence scores reach the output. Open the inference settings editor: leave the defaults for an initial photo test, or use the settings below for long pages and tight crops. Choose **Create New Project**, enter a descriptive output name, then run prediction. Wait for the completion message and follow the output-project link.
 
-![Predict App inference settings and output project options](media/guide-predict-settings.png)
+![Predict App inference settings and output project options](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-predict-settings.png)
 
-![Predict App completed and linked its output project](media/guide-predict-result.png)
+![Predict App completed and linked its output project](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-predict-result.png)
 
 ### 6. Apply the same model to a project or dataset
 
 Alternatively, launch **Apply NN to Images Project** from your image project/dataset's **Neural Networks** menu. Confirm the input, select the running PaddleOCR model, and click **Connect**. The connection panel reports the app and available classes. Select **text**, retain `ocr` and `ocr_score`, and open **Inference settings** to adjust the same options as Predict App. Confirm the settings, choose the output location, and click **Apply model to images**. Wait for the finished state before opening the output link.
 
-![Apply NN connected to PaddleOCR for the public photo project](media/guide-apply-connect.png)
+![Apply NN connected to PaddleOCR for the public photo project](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-apply-connect.png)
 
-![Apply NN settings, output options and finished result](media/guide-apply-result.png)
+![Apply NN settings, output options and finished result](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-apply-result.png)
 
 ### 7. Inspect text and confidence in the labeling tool
 
 Open the output project, choose an image and enter the labeling tool. Each prediction is a rectangle of class **text**. Select a rectangle in the canvas or object list, then inspect its **ocr** string and **ocr_score** number in the object tags. Correct misread text or the box as needed. A high score is not a guarantee of correct spelling. Existing metadata can cause Predict App to append `_nn` to names; inspect the corresponding merged tags.
 
-![Text rectangles and OCR tags in the labeling tool](media/guide-labels.png)
+![Text rectangles and OCR tags in the labeling tool](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-labels.png)
 
-![Selected text object with recognised string and confidence](media/guide-tags.png)
+![Selected text object with recognised string and confidence](https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.2/media/guide-tags.png)
 
 ### 8. Stop the serving session
 
@@ -127,7 +129,6 @@ An image that raises a processing error produces no labels and a warning; it doe
 ## Troubleshooting
 
 - **No labels after quickly switching images in the labeling tool:** during testing, the viewer once displayed an empty canvas even though annotations were stored. Reload the labeling page and reopen the image before rerunning inference.
-- **App started but cannot be selected as a deployed model:** the container must finish **Serve** successfully. In testing, an app that had only started did not yet provide inference; wait for the loaded-model confirmation shown above.
 
 ## Results
 
