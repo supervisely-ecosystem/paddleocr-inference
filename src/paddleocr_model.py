@@ -94,6 +94,7 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
             model_name=model_info["meta"]["rec_model_name"],
             device=paddle_device,
         )
+        self.runtime = "PaddlePaddle"
         self.classes = [CLASS_NAME]
         self._model_meta = sly.ProjectMeta(
             obj_classes=[sly.ObjClass(CLASS_NAME, Rectangle)],
