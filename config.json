@@ -11,10 +11,10 @@
         "framework:PaddleOCR"
     ],
     "task_location": "application_sessions",
-    "docker_image": "supervisely/paddleocr-inference:1.0.0",
+    "docker_image": "supervisely/paddleocr-inference:1.0.1",
     "community_agent": false,
-    "need_gpu": false,
-    "gpu": "preferred",
+    "need_gpu": true,
+    "gpu": "required",
     "session_tags": [
         "deployed_nn"
     ],

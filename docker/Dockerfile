@@ -14,7 +14,10 @@ COPY models.json /tmp/models.json
 COPY docker/download_weights.py /tmp/download_weights.py
 RUN python /tmp/download_weights.py && rm /tmp/download_weights.py /tmp/models.json
 
-ENV PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True \
+# the agent's NVIDIA runtime mounts the driver (libcuda) only when these are set; CUDA base images set them, python-slim does not
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True \
     PADDLE_PDX_MODEL_SOURCE=BOS \
     HF_HUB_OFFLINE=1
 

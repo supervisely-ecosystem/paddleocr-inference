@@ -17,7 +17,7 @@
 Serves [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) text detection and recognition (PP-OCRv6) as a model in Supervisely. Connect it to **Predict App** or **Apply NN to Images Project** to read the text on images: every word or text line becomes a box of class `text` with the recognised string in its `ocr` tag and the recognition score in `ocr_score`, the same labels the **MMOCR Inference** app produces.
 
 - Runs fully inside the app's container. All weights are baked into the Docker image, and the app makes no outbound calls.
-- Runs on a GPU (RTX 30xx to RTX 50xx / Blackwell, CUDA 12.9 runtime shipped with the image) or on CPU.
+- Runs on an NVIDIA GPU, RTX 30xx to RTX 50xx / Blackwell (the CUDA 12.9 runtime ships with the image). A GPU agent is required.
 - Code and weights are Apache-2.0.
 
 ## Models
@@ -53,6 +53,6 @@ An image that cannot be processed returns no labels and does not stop the rest o
 
 ## How to run
 
-1. Run the app from the Ecosystem on a GPU agent (or CPU).
+1. Run the app from the Ecosystem on a GPU agent.
 2. Pick a model and press **Serve**.
 3. Open **Predict App** (or **Apply NN to Images Project**), connect to the session, set the settings above if needed and run it on a project or dataset.
