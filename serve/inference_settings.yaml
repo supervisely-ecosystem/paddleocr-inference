@@ -4,5 +4,5 @@ det_limit_type: null # ("min" | "max") which image side det_limit_side_len appli
 det_thresh: null # (float) pixel threshold of the text detector; null = model default (0.3)
 det_box_thresh: null # (float) box score threshold of the text detector; null = model default (0.6)
 det_unclip_ratio: null # (float) how much detected boxes are expanded; null = model default (1.5)
-tight_crop_mode: true # (bool) pad images that are a tightly cropped text line (VINs, serials, plates) and read them whole if no box is found
-tight_crop_max_height: 200 # (int) images this tall (px) or less count as tight crops
+tight_crop_mode: false # (bool) for images that are one tightly cropped text line (VINs, serial numbers, plates): pad them before detection and read them whole if no box is found
+tight_crop_max_height: 200 # (int) with tight_crop_mode on, images this tall (px) or less count as tight crops; 0 turns tight-crop handling off

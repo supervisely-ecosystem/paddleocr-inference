@@ -61,9 +61,19 @@
       "det": "/models/PP-OCRv6_medium_det"
     }
   ],
+  "disabled_models": [
+    "document orientation classifier",
+    "document unwarping",
+    "text-line orientation classifier"
+  ],
+  "dictionary": "character lists embedded in each recognition inference.yml/config.json",
+  "fonts": "No result plotting is called; OCR JSON and Supervisely rectangles/tags do not load a PaddleX font. Browser renders labels.",
+  "geometry": "Rectangle only; no polygon setting is offered.",
   "models": [
     {
       "name": "PP-OCRv5_server_det",
+      "repo_id": "PaddlePaddle/PP-OCRv5_server_det",
+      "revision": "ca867c897ecbca8873081573a802ad70d499cb94",
       "files": [
         {
           "path": "/models/PP-OCRv5_server_det/README.md",
@@ -94,6 +104,8 @@
     },
     {
       "name": "PP-OCRv5_server_rec",
+      "repo_id": "PaddlePaddle/PP-OCRv5_server_rec",
+      "revision": "b26c3587fda8da3c8ec0ce357214b4d661ff1558",
       "files": [
         {
           "path": "/models/PP-OCRv5_server_rec/README.md",
@@ -124,6 +136,8 @@
     },
     {
       "name": "PP-OCRv6_medium_det",
+      "repo_id": "PaddlePaddle/PP-OCRv6_medium_det",
+      "revision": "8e0f56fb2ef86b461d99cfc7ac5c137738985f61",
       "files": [
         {
           "path": "/models/PP-OCRv6_medium_det/README.md",
@@ -149,6 +163,8 @@
     },
     {
       "name": "PP-OCRv6_medium_rec",
+      "repo_id": "PaddlePaddle/PP-OCRv6_medium_rec",
+      "revision": "e5a92bcbc5cc1b494628e458d267778f0704fd7c",
       "files": [
         {
           "path": "/models/PP-OCRv6_medium_rec/README.md",
@@ -174,6 +190,8 @@
     },
     {
       "name": "PP-OCRv6_small_det",
+      "repo_id": "PaddlePaddle/PP-OCRv6_small_det",
+      "revision": "106c97591b235f607453300d9fc8c1cad1b25488",
       "files": [
         {
           "path": "/models/PP-OCRv6_small_det/README.md",
@@ -199,6 +217,8 @@
     },
     {
       "name": "PP-OCRv6_small_rec",
+      "repo_id": "PaddlePaddle/PP-OCRv6_small_rec",
+      "revision": "bd619643acac4b9650c040234da8d944476ee3f1",
       "files": [
         {
           "path": "/models/PP-OCRv6_small_rec/README.md",
@@ -224,6 +244,8 @@
     },
     {
       "name": "PP-OCRv6_tiny_det",
+      "repo_id": "PaddlePaddle/PP-OCRv6_tiny_det",
+      "revision": "d3177d4e5551463292a61e27cfca2b53e7c3fe9d",
       "files": [
         {
           "path": "/models/PP-OCRv6_tiny_det/README.md",
@@ -249,6 +271,8 @@
     },
     {
       "name": "PP-OCRv6_tiny_rec",
+      "repo_id": "PaddlePaddle/PP-OCRv6_tiny_rec",
+      "revision": "0736086f72f666350ebcdc0c3a504eeac89cdfad",
       "files": [
         {
           "path": "/models/PP-OCRv6_tiny_rec/README.md",
@@ -274,6 +298,8 @@
     },
     {
       "name": "arabic_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/arabic_PP-OCRv5_mobile_rec",
+      "revision": "33d91636a65dca87f5562cc48860332ae367ee1b",
       "files": [
         {
           "path": "/models/arabic_PP-OCRv5_mobile_rec/README.md",
@@ -304,6 +330,8 @@
     },
     {
       "name": "cyrillic_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec",
+      "revision": "712d2d65556ccc1ea7b5d2bb232b018838b6a3ab",
       "files": [
         {
           "path": "/models/cyrillic_PP-OCRv5_mobile_rec/README.md",
@@ -334,6 +362,8 @@
     },
     {
       "name": "devanagari_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/devanagari_PP-OCRv5_mobile_rec",
+      "revision": "99dcce6d196bd4aaf268c7a5c72c3cc9f3ea4932",
       "files": [
         {
           "path": "/models/devanagari_PP-OCRv5_mobile_rec/README.md",
@@ -364,6 +394,8 @@
     },
     {
       "name": "el_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/el_PP-OCRv5_mobile_rec",
+      "revision": "b15bcf2467a03a0c079baa4b0347da51e89aaaba",
       "files": [
         {
           "path": "/models/el_PP-OCRv5_mobile_rec/README.md",
@@ -394,6 +426,8 @@
     },
     {
       "name": "eslav_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/eslav_PP-OCRv5_mobile_rec",
+      "revision": "7553801264d3379d8d2e854971989e5e26c22e03",
       "files": [
         {
           "path": "/models/eslav_PP-OCRv5_mobile_rec/README.md",
@@ -424,6 +458,8 @@
     },
     {
       "name": "korean_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/korean_PP-OCRv5_mobile_rec",
+      "revision": "c02ecaf1f22bfd1c618cce154fd19185b47e663a",
       "files": [
         {
           "path": "/models/korean_PP-OCRv5_mobile_rec/README.md",
@@ -454,6 +490,8 @@
     },
     {
       "name": "latin_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/latin_PP-OCRv5_mobile_rec",
+      "revision": "ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57",
       "files": [
         {
           "path": "/models/latin_PP-OCRv5_mobile_rec/README.md",
@@ -484,6 +522,8 @@
     },
     {
       "name": "th_PP-OCRv5_mobile_rec",
+      "repo_id": "PaddlePaddle/th_PP-OCRv5_mobile_rec",
+      "revision": "9e25080455925d3943f5db885fddc79db6a07ca3",
       "files": [
         {
           "path": "/models/th_PP-OCRv5_mobile_rec/README.md",
@@ -512,13 +552,5 @@
         }
       ]
     }
-  ],
-  "disabled_models": [
-    "document orientation classifier",
-    "document unwarping",
-    "text-line orientation classifier"
-  ],
-  "dictionary": "character lists embedded in each recognition inference.yml/config.json",
-  "fonts": "No result plotting is called; OCR JSON and Supervisely rectangles/tags do not load a PaddleX font. Browser renders labels.",
-  "geometry": "Rectangle only; no polygon setting is offered."
+  ]
 }

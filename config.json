@@ -1,8 +1,8 @@
 {
     "type": "app",
     "version": "2.0.0",
-    "name": "PaddleOCR Inference",
-    "description": "Detect and recognise text in photos and documents with PP-OCRv6 and multilingual PP-OCRv5 models",
+    "name": "Serve PaddleOCR",
+    "description": "Serve PaddleOCR (PP-OCRv6 and multilingual PP-OCRv5) for text detection and recognition as a REST API service",
     "categories": [
         "neural network",
         "images",
@@ -11,7 +11,7 @@
         "framework:PaddleOCR"
     ],
     "task_location": "application_sessions",
-    "docker_image": "supervisely/paddleocr-inference:1.0.3",
+    "docker_image": "supervisely/paddleocr:1.1.0",
     "community_agent": false,
     "need_gpu": true,
     "gpu": "required",
@@ -29,7 +29,7 @@
         "inference_settings": "serve/inference_settings.yaml"
     },
     "headless": false,
-    "icon": "https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.1/media/icon.png",
+    "icon": "https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/icon.png",
     "icon_cover": true,
-    "poster": "https://raw.githubusercontent.com/supervisely-ecosystem/paddleocr-inference/v1.0.1/media/poster.png"
+    "poster": "https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/poster.png"
 }

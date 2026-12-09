@@ -1,5 +1,7 @@
+import os
 import subprocess
-from typing import Any, Dict, List
+import threading
+from typing import Any, Dict, List, Optional
 
 import cv2
 import numpy as np
@@ -48,6 +50,8 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
     INFERENCE_SETTINGS = "serve/inference_settings.yaml"
 
     def __init__(self, **kwargs):
+        # one Paddle predictor serves every request: Predict App, Apply NN and API calls run one image at a time
+        self._predict_lock = threading.Lock()
         super().__init__(**kwargs)
         if self.gui is not None:
             # The SDK selector discovers GPUs through PyTorch, which this Paddle image
@@ -57,28 +61,68 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
             selector.refresh()
 
     @staticmethod
-    def _get_gpu_infos(sort_by_free_ram: bool):
-        output = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=index,name,memory.free,memory.total", "--format=csv,noheader,nounits"],
-            text=True,
-            timeout=10,
-        )
+    def _get_gpu_infos(sort_by_free_ram: bool) -> Optional[Dict[str, Dict[str, Any]]]:
+        # nvidia-smi lists GPUs in PCI bus order, and CUDA_DEVICE_ORDER=PCI_BUS_ID (set in the image) makes CUDA
+        # number them the same way, so the line number is the device ordinal. Memory can read "[N/A]" (MIG,
+        # some vGPUs); such a GPU is still offered.
+        try:
+            output = subprocess.check_output(
+                ["nvidia-smi", "--query-gpu=memory.used,memory.total,mig.mode.current,name", "--format=csv,noheader,nounits"],
+                text=True,
+                timeout=10,
+                stderr=subprocess.DEVNULL,
+            )
+        except (OSError, subprocess.SubprocessError) as e:
+            sly.logger.warning(f"No NVIDIA GPU found (nvidia-smi: {e!r}). This app needs an agent with an NVIDIA GPU.")
+            return None
+
+        def mib(value: str) -> Optional[int]:
+            try:
+                return int(float(value))
+            except ValueError:
+                return None
+
         devices = {}
-        for line in output.strip().splitlines():
-            index, name, free, total = [part.strip() for part in line.split(",")]
-            free, total = int(free), int(total)
-            device = f"cuda:{index}"
-            devices[f"{name} ({device})"] = {
+        lines = [line for line in output.splitlines() if line.strip()]
+        for ordinal, line in enumerate(lines):
+            parts = [part.strip() for part in line.split(",", 3)]
+            if len(parts) < 4:
+                continue
+            used, total, mig, name = mib(parts[0]), mib(parts[1]), parts[2].lower() == "enabled", parts[3]
+            device = f"cuda:{ordinal}"
+            if used is not None and total:
+                right_text = f"{used / 1024:.1f} GB / {total / 1024:.1f} GB"
+            else:
+                right_text = "memory n/a"
+            devices[f"{name}{' (MIG)' if mig else ''} ({device})"] = {
                 "device_idx": device,
-                "right_text": f"{(total - free) / 1024:.1f} GB / {total / 1024:.1f} GB",
-                "free": free,
+                "right_text": right_text,
+                "free": (total - used) if used is not None and total else -1,
             }
+        if not devices:
+            sly.logger.warning(f"nvidia-smi listed no usable GPU: {output.strip()[:200]!r}")
+            return None
         if sort_by_free_ram:
             devices = dict(sorted(devices.items(), key=lambda item: item[1]["free"], reverse=True))
         return devices
 
     def load_model(self, model_files: dict, model_info: dict, model_source: str, device: str, runtime: str):
         paddle_device = "cpu" if device == "cpu" else device.replace("cuda", "gpu")
+        # every model is baked into the image: fail here rather than let PaddleX look for it anywhere else
+        for path in (model_files["det"], model_files["checkpoint"]):
+            missing = [f for f in ("inference.json", "inference.pdiparams", "inference.yml") if not os.path.isfile(os.path.join(path, f))]
+            if missing:
+                raise FileNotFoundError(f"Model files {missing} are missing in {path}. This app never downloads models.")
+        with self._predict_lock:
+            self._load_pipeline(model_files, model_info, paddle_device)
+        self.runtime = "PaddlePaddle"
+        self.classes = [CLASS_NAME]
+        self._model_meta = sly.ProjectMeta(
+            obj_classes=[sly.ObjClass(CLASS_NAME, Rectangle)],
+            tag_metas=[TagMeta(TEXT_TAG, TagValueType.ANY_STRING), TagMeta(SCORE_TAG, TagValueType.ANY_NUMBER)],
+        )
+
+    def _load_pipeline(self, model_files: dict, model_info: dict, paddle_device: str):
         self.ocr = PaddleOCR(
             text_detection_model_dir=model_files["det"],
             text_recognition_model_dir=model_files["checkpoint"],
@@ -93,12 +137,6 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
             model_dir=model_files["checkpoint"],
             model_name=model_info["meta"]["rec_model_name"],
             device=paddle_device,
-        )
-        self.runtime = "PaddlePaddle"
-        self.classes = [CLASS_NAME]
-        self._model_meta = sly.ProjectMeta(
-            obj_classes=[sly.ObjClass(CLASS_NAME, Rectangle)],
-            tag_metas=[TagMeta(TEXT_TAG, TagValueType.ANY_STRING), TagMeta(SCORE_TAG, TagValueType.ANY_NUMBER)],
         )
 
     def _get_confidence_tag_meta(self):
@@ -123,7 +161,8 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
         results = []
         for img in images_np:
             try:
-                results.append(self._predict_image(_to_bgr(img), settings))
+                with self._predict_lock:
+                    results.append(self._predict_image(_to_bgr(img), settings))
             except Exception as e:
                 # one unreadable image must not fail the whole request
                 sly.logger.warning(f"OCR failed on an image of shape {getattr(img, 'shape', None)}: {repr(e)}")
@@ -135,7 +174,10 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
         if h < 2 or w < 2:
             return []
         kwargs = {dst: settings[src] for src, dst in PIPELINE_SETTINGS.items() if settings.get(src) is not None}
-        tight = bool(settings.get("tight_crop_mode", True)) and h <= (settings.get("tight_crop_max_height") or 200)
+        # off by default; a height limit of 0 turns it off too
+        max_height = settings.get("tight_crop_max_height")
+        max_height = 200 if max_height is None else int(max_height)
+        tight = bool(settings.get("tight_crop_mode", False)) and 0 < h <= max_height
         pad = max(32, h // 2) if tight else 0
         src = cv2.copyMakeBorder(img, pad, pad, pad, pad, cv2.BORDER_REPLICATE) if pad else img
         res = list(self.ocr.predict(src, **kwargs))[0].json["res"]
