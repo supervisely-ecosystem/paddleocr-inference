@@ -43,5 +43,3 @@ The [complete JSON inventory](MODEL-MANIFEST.json) includes paths, byte sizes an
 Document orientation classification, document unwarping and text-line orientation classification are disabled in code and are not offered in the UI. Their checkpoints are neither loaded nor required. The app reads OCR JSON and creates Supervisely rectangles/tags; it does not call PaddleX result plotting, so no font download is invoked. Label text is rendered by the Supervisely browser viewer.
 
 The exported geometry is Rectangle. There is no polygon selection or polygon-only model path.
-
-Offline verification covers all 12 model/language rows with Docker networking disabled, public photos, a 4000-pixel tall-page limit, both resize-limit modes, detector thresholds, tight-crop on/off and a one-pixel input. The image disables model-source checks, Hugging Face online access and telemetry, Do Not Track, and pip version checks. Runtime does not invoke pip.

@@ -22,5 +22,5 @@ jobs:
     with:
       tag_version: ${{ github.event.inputs.tag_version }}
       dockerfile_path: docker/Dockerfile
-      image_name: "paddleocr-inference"
+      image_name: "paddleocr"
       sdk_version: ${{ github.event.inputs.sdk_version }}
