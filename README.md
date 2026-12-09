@@ -29,7 +29,7 @@ Serve PaddleOCR deploys [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (
 ## Requirements
 
 - An agent with an NVIDIA GPU. The app does not run on CPU.
-- An NVIDIA driver that supports CUDA 12.9 (version 575 or newer) and the NVIDIA Container Toolkit on the agent's machine.
+- An NVIDIA driver that supports CUDA 12.9 (Linux driver 575.51.03 or newer) and the NVIDIA Container Toolkit on the agent's machine.
 - Nothing else: the app runs offline, and all models are included in the image. It downloads nothing and sends images nowhere but your Supervisely instance.
 
 ## Models and Languages
@@ -51,7 +51,7 @@ Pick one row when you serve the app. A language row pairs the PP-OCRv6 medium te
 | PP-OCRv6 medium + Devanagari | Hindi, Marathi, Nepali and other Devanagari-script languages |
 | PP-OCRv6 medium + Thai | Thai |
 
-For English text, the default model is the place to start. For other European languages with accents (é, ü, ł, ñ), choose **+ Latin**. Each model reads only its own scripts: to read two scripts, serve two sessions.
+For English text, the default model is the place to start. For other European languages with accents (é, ü, ł, ñ), choose **+ Latin**. A session serves one row; to read scripts from two rows, serve two sessions.
 
 ## How to Run
 
@@ -71,19 +71,19 @@ For English text, the default model is the place to start. For other European la
 
 ### In the labeling tool: NN Image Labeling
 
-Open an image in the labeling tool, run **[NN Image Labeling](https://ecosystem.supervisely.com/apps/nn-image-labeling/annotation-tool)** from the **Apps** panel, select your Serve PaddleOCR session and click **Connect**. Click **Apply model to image** to read the whole image, or select a region and apply the model to it to read only that region. Keep the `ocr` and `ocr_score` tags in the tag settings.
+Open an image in the labeling tool, run **[NN Image Labeling](https://ecosystem.supervisely.com/apps/nn-image-labeling/annotation-tool)** from the **Apps** panel, select your Serve PaddleOCR session and click **Connect**. In **Classes** and **Tags**, click **Select all** so the `text` class and the `ocr` and `ocr_score` tags are kept. Click **Apply model to image** (Ctrl+M) to read the whole image. To read only part of it, select an object (for example a rectangle drawn around the area) and apply the model: it reads only inside that object's bounding box.
 
 ![NN Image Labeling in the labeling tool](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/guide-nn-image-labeling.png)
 
 ### On a project or dataset: Apply NN to Images Project
 
-Run **[Apply NN to Images Project](https://ecosystem.supervisely.com/apps/nn-image-labeling/project-dataset)** from the project's or dataset's context menu (**Neural Networks**). Select the Serve PaddleOCR session, keep the class `text` and the tags, adjust the inference settings if needed, and click **Apply model to images**. The result is written to a new project.
+Run **[Apply NN to Images Project](https://ecosystem.supervisely.com/apps/nn-image-labeling/project-dataset)** from the project's or dataset's context menu (**Neural Networks**). Select the input, then the Serve PaddleOCR session, and click **Connect**. Keep the class `text` and the tags (**Select all**), adjust the inference settings if needed, and click **Apply model to input data**. The result is written to a new project, or to the source project with **Continue**.
 
 ![Apply NN to Images Project](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/guide-apply-nn.png)
 
 ### On a project or dataset: Predict App
 
-Run **[Predict App](https://ecosystem.supervisely.com/apps/apply-nn)**, choose the input project or dataset, connect it to the Serve PaddleOCR session, select the class `text`, check the inference settings and run it. Predict App can write to a new project or add the predictions to the source.
+Run **[Predict App](https://ecosystem.supervisely.com/apps/apply-nn)** from the project's or dataset's context menu (**Neural Networks**). Select the input, pick the Serve PaddleOCR session under **Connect**, tick the class `text`, check the inference settings (**Preview** shows the result on a random image) and click **Run**. Predict App writes to a new project or updates the source project.
 
 ![Predict App](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/guide-predict-app.png)
 
@@ -104,7 +104,15 @@ for label in predictions[0].annotation.labels:
     print(label.geometry.to_bbox().to_json()["points"]["exterior"], text, score)
 ```
 
-<!-- API_OUTPUT -->
+`predict` returns a list with one `Prediction` per image; its `annotation` is a regular Supervisely annotation. For the road-sign photo in the examples below it prints:
+
+```text
+[[278, 57], [431, 95]] The Atrium 1.0
+[[229, 106], [424, 145]] Leisure Centre 0.9869
+[[176, 233], [224, 251]] 12-6" 0.9079
+[[148, 277], [247, 310]] 200 yds 0.9851
+...
+```
 
 `model.predict` also takes `input=` (a local image path or a NumPy array), `dataset_id=` or `project_id=`.
 
@@ -131,7 +139,7 @@ Change these in the inference settings of the app that uses the model (NN Image 
 
 **Long documents and receipts.** The detector resizes the image first, so the small letters of a tall receipt or a full page can get lost. Set `det_limit_type: max` and `det_limit_side_len` to 2000, or up to 4000 for very long pages. A larger size uses more GPU memory and time.
 
-**Tight crops.** An image that is only a line of text, such as a serial number, a VIN or a licence plate cut out tightly, can leave the detector no margin to find it. Turn on `tight_crop_mode`: the app pads such an image before detection and, if it still finds nothing, reads the whole image as one line. Leave it off for photos and pages.
+**Tight crops.** An image that is only a line of text, such as a serial number, a VIN or a licence plate cut out tightly, can leave the detector no margin to find it. Turn on `tight_crop_mode`: the app pads such an image before detection and, if it still finds nothing, reads the whole image as one line. Leave it off for photos and pages. The app returns the text it reads; it does not check whether that text is a valid VIN or serial number.
 
 **Choosing a model.** Start with the default **PP-OCRv6 medium**, or the language row for your script. Use **small** or **tiny** when speed matters more than reading hard text.
 
@@ -139,7 +147,17 @@ Change these in the inference settings of the app that uses the model (NN Image 
 
 Predictions of the default model on public photos from [TextOCR](https://textvqa.org/textocr/) (OpenImages, CC BY 2.0), with the default settings.
 
-<!-- EXAMPLES -->
+![Road sign](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/example-sign.jpg)
+
+Photo: [The Local People Photo Archive, "Road sign Atrium"](https://www.flickr.com/photos/thelocalpeople/5104728779), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+![Arcade screens](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/example-arcade.jpg)
+
+Photo: [Frédéric BISSON, "Ninja Assault sur Sony PlayStation 2"](https://www.flickr.com/photos/zigazou76/16943736896), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+![Bus terminal with English and Japanese signs](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/example-bus.jpg)
+
+Photo: [Toshihiro Gamo, "新宿駅新南口JRハイウェイバスターミナル"](https://www.flickr.com/photos/dakiny/5050150451), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Boxes and text drawn over the photos are the model's output.
 
 ## License and Acknowledgements
 
