@@ -58,7 +58,12 @@ class PaddleOCRModel(sly.nn.inference.ObjectDetection):
             # does not need. Keep its UI and refresh callback, but use NVIDIA's utility.
             selector = self.gui._device_select
             selector._get_gpu_infos = self._get_gpu_infos
+            selector._include_cpu_option = False  # GPU-only app
             selector.refresh()
+            # the SDK's first refresh (PyTorch, not in this image) found nothing and disabled the list;
+            # refresh() only ever disables it, so enable it again once GPUs are listed
+            if self._get_gpu_infos(False):
+                selector._select.enable()
 
     @staticmethod
     def _get_gpu_infos(sort_by_free_ram: bool) -> Optional[Dict[str, Dict[str, Any]]]:
