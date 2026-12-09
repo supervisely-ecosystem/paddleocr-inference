@@ -8,12 +8,16 @@
   <a href="#models">Models</a> •
   <a href="#how-to-run">How to Run</a> •
   <a href="#settings">Settings</a> •
+  <a href="#troubleshooting">Troubleshooting</a> •
   <a href="#results">Results</a> •
-  <a href="#license-and-acknowledgements">Acknowledgements</a>
+  <a href="#license-and-acknowledgements">License and Acknowledgements</a>
 </p>
 
-[![Supervisely Ecosystem](https://img.shields.io/badge/supervisely-ecosystem-brightgreen)](https://ecosystem.supervisely.com/apps/supervisely-ecosystem/paddleocr-inference)
-![GitHub release](https://img.shields.io/github/v/release/supervisely-ecosystem/paddleocr-inference)
+[![](https://img.shields.io/badge/supervisely-ecosystem-brightgreen)](https://ecosystem.supervisely.com/apps/supervisely-ecosystem/paddleocr-inference)
+[![](https://img.shields.io/badge/slack-chat-green.svg?logo=slack)](https://supervisely.com/slack)
+![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/supervisely-ecosystem/paddleocr-inference)
+[![views](https://app.supervisely.com/img/badges/views/supervisely-ecosystem/paddleocr-inference.png)](https://supervisely.com)
+[![runs](https://app.supervisely.com/img/badges/runs/supervisely-ecosystem/paddleocr-inference.png)](https://supervisely.com)
 
 </div>
 
