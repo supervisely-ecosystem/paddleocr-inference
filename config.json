@@ -11,7 +11,7 @@
         "framework:PaddleOCR"
     ],
     "task_location": "application_sessions",
-    "docker_image": "supervisely/paddleocr:1.1.0",
+    "docker_image": "supervisely/paddleocr@sha256:ed05bb96544c89886c7c131f8485f6ea481c5f081fc23f7d12b923efc8943dbc",
     "community_agent": false,
     "need_gpu": true,
     "gpu": "required",
