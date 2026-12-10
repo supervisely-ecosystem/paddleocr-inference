@@ -149,12 +149,12 @@ Photo: [The Local People Photo Archive, "Road sign Atrium"](https://www.flickr.c
 
 Photo: [Matthew Rutledge, "Carretera Cuota 15"](https://www.flickr.com/photos/rutlo/6072771988), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 
-![Bus terminal with English and Japanese signs](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/example-bus.jpg)
+![Railway station sign in Chinese and English](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/example-station.jpg)
 
-Photo: [Toshihiro Gamo, "新宿駅新南口JRハイウェイバスターミナル"](https://www.flickr.com/photos/dakiny/5050150451), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Boxes and text drawn over the photos are the model's output.
+Photo: billy1125, "九曲堂車站" (Jiuqutang Station), from [Open Images](https://storage.googleapis.com/openimages/web/index.html), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped. The original Flickr page is no longer online. Boxes and text drawn over the photos are the model's output.
 
 ## License and Acknowledgements
 
-The app's code is [Apache-2.0](LICENSE). PaddleOCR, PaddlePaddle and the bundled PP-OCR model weights are Apache-2.0; the [weight list](media/MODEL-LICENSES.md) names every checkpoint and its source. The image also contains NVIDIA's proprietary CUDA runtime libraries (CUDA, cuDNN, cuBLAS, NCCL; NVIDIA Software License Agreement) and Intel's MKL-ML runtime bundled with PaddlePaddle, and open-source components under GPL (busybox, bash, readline, gdbm, xz), LGPL (glibc, python-bidi, crc32c) and MPL-2.0 (certifi, bidict, tqdm, the CA certificate bundle), each under its own licence.
+The app's code is [Apache-2.0](LICENSE). PaddleOCR, PaddlePaddle and the bundled PP-OCR model weights are Apache-2.0; the [weight list](media/MODEL-LICENSES.md) names every checkpoint and its source. The image also contains NVIDIA's proprietary CUDA runtime libraries (CUDA, cuDNN, cuBLAS, NCCL; NVIDIA Software License Agreement), Intel's MKL-ML runtime bundled with PaddlePaddle, and open-source components under their own licences, including GPL (busybox, bash, readline, gdbm, xz), the GCC runtime (libgcc, libstdc++, libgomp, libgfortran; GPL-3.0-or-later with the GCC Runtime Library Exception), LGPL (glibc, GEOS, libquadmath, python-bidi, crc32c) and MPL-2.0 (certifi, bidict, tqdm, the CA certificate bundle). The OS packages come from Wolfi, whose package sources, the GPL ones included, are public in [wolfi-dev/os](https://github.com/wolfi-dev/os).
 
 Thanks to the [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) and [PaddlePaddle](https://github.com/PaddlePaddle/Paddle) teams.

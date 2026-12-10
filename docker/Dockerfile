@@ -1,6 +1,9 @@
 # syntax=docker/dockerfile:1
-# Hardened, minimal image: Wolfi (glibc, patched daily) instead of Debian; no package manager, pip, compilers,
-# build caches or downloaders in the final stage. Paddle has no wheels for the Python 3.14 that
+# Hardened, minimal image: Wolfi (glibc, patched daily) instead of Debian; no package manager (apk), compilers or
+# build caches in the final stage, and pip is uninstalled from the venv. It still holds Python's bundled pip wheel
+# (ensurepip, /usr/share/python-wheels), requests and the hf and modelscope CLIs that PaddleX's dependencies install:
+# model downloads are blocked by the environment below (HF_HUB_OFFLINE, PADDLE_PDX_*) and by load_model refusing a
+# model that is not in /models, not by those tools being absent. Paddle has no wheels for the Python 3.14 that
 # supervisely/base-py-sdk-hardened uses, so the same pattern is applied on Python 3.12 here.
 # The final stage starts FROM scratch: its OS layer is a root filesystem assembled with `apk --root` in the rootfs
 # stage, so apk and anything replaced in the builder never exist in any layer of the image.
