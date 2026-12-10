@@ -57,8 +57,6 @@ For English text, the default model is the place to start. For other European la
 
 **Step 1.** Open **Ecosystem**, find **Serve PaddleOCR** and click **Run application**. Choose an agent with an NVIDIA GPU and click **Run**.
 
-![Launch the app on a GPU agent](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/guide-launch.png)
-
 **Step 2.** In **Pretrained models**, select a model row, then the GPU (`cuda:0` is the first one), and click **Serve**.
 
 ![Choose a model and serve it](https://raw.githubusercontent.com/supervisely-ecosystem/serve-paddleocr/master/media/guide-model.png)
